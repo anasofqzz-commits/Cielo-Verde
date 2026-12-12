@@ -21,7 +21,24 @@
       --wa: #157a3c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 150px; }
+    .menu {
+      display: flex; justify-content: center; gap: 6px; overflow-x: auto; border-top: 1px solid var(--borde);
+      max-width: 1100px; margin: 0 auto; padding: 4px 16px;
+    }
+    .menu a {
+      flex: none; text-decoration: none; font-weight: 700; font-size: 18px; color: var(--verde);
+      padding: 10px 16px; min-height: 48px; display: flex; align-items: center; border-radius: 10px;
+    }
+    .menu a:hover { background: var(--verde-suave); }
+    #arriba {
+      position: fixed; right: 20px; bottom: 24px; z-index: 35; width: 64px; height: 64px; border-radius: 50%;
+      border: 3px solid #fff; background: var(--verde); color: #fff; font: inherit; font-size: 15px; font-weight: 700;
+      line-height: 1.1; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,.25);
+    }
+    #arriba[hidden] { display: none; }
+    #arriba b { font-size: 24px; line-height: 1; }
     body {
       font-family: "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
       font-size: 20px; line-height: 1.6; color: var(--texto); background: var(--crema);
@@ -128,17 +145,30 @@
     .sello p { color: var(--gris); font-size: 19px; }
 
     /* Productos */
-    .categorias { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 40px; }
-    .categorias a {
-      text-decoration: none; font-weight: 700; font-size: 19px; color: var(--verde);
-      background: #fff; border: 2px solid var(--verde); border-radius: 999px; padding: 10px 20px; min-height: 52px;
-      display: inline-flex; align-items: center;
+    .ayuda { text-align: center; font-size: 21px; font-weight: 700; color: var(--verde); margin: -24px 0 24px; }
+    .categoria { margin-bottom: 14px; }
+    .lista[hidden] { display: none !important; }
+    .categoria h3 { font-size: 26px; }
+    .categoria h3 button {
+      width: 100%; min-height: 76px; display: flex; align-items: center; gap: 14px; text-align: left;
+      font: inherit; font-weight: 700; color: #fff; background: var(--verde); border: 0; border-radius: 14px;
+      padding: 14px 24px; cursor: pointer;
     }
-    .categorias a:hover { background: var(--verde-suave); }
-    .categoria { margin-bottom: 44px; }
-    .categoria h3 {
-      font-size: 28px; color: #fff; background: var(--verde); border-radius: 14px 14px 0 0;
-      padding: 14px 24px; display: flex; align-items: center; gap: 12px;
+    .categoria h3 button:hover { background: var(--verde-marca); }
+    .categoria h3 button[aria-expanded="true"] { border-radius: 14px 14px 0 0; }
+    .categoria .cat-nombre { flex: 1; }
+    .categoria .cuenta { font-size: 17px; font-weight: 400; color: #dcebd3; white-space: nowrap; }
+    .categoria .flecha {
+      flex: none; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.15);
+      display: flex; align-items: center; justify-content: center; font-size: 22px; transition: transform .2s;
+    }
+    .categoria .flecha::before { content: "▾"; }
+    .categoria h3 button[aria-expanded="true"] .flecha { transform: rotate(180deg); }
+    @media (min-width: 900px) {
+      .lista { display: grid; grid-template-columns: 1fr 1fr; }
+      .lista li + li { border-top: 0; }
+      .lista li { border-bottom: 1px solid #e6ede0; }
+      .lista li:nth-child(odd) { border-right: 1px solid #e6ede0; }
     }
     .lista { list-style: none; background: #fff; border: 2px solid var(--borde); border-top: 0; border-radius: 0 0 14px 14px; }
     .lista li { display: flex; align-items: center; gap: 18px; padding: 12px 24px; }
@@ -219,7 +249,29 @@
       .lista .ilustracion { width: 76px; height: 76px; }
       .lista .precio { white-space: normal; max-width: 34%; }
       .lista .precio small { display: block; font-size: 15px; }
-      .categoria h3 { font-size: 24px; padding: 12px 16px; }
+      .categoria h3 { font-size: 22px; }
+      .categoria h3 button { padding: 12px 16px; gap: 10px; min-height: 68px; }
+      .categoria .cuenta { display: none; }
+      .menu { justify-content: space-between; padding: 2px 6px; gap: 0; }
+      .menu a { font-size: 16px; padding: 8px 8px; min-height: 44px; }
+      section { padding: 44px 0 !important; }
+      .titulo { margin-bottom: 28px; }
+      .portada .foto { min-height: 230px; }
+      .historia .foto { min-height: 240px; }
+      .donde .foto { min-height: 200px; }
+      .fotos-fila {
+        display: grid; grid-auto-flow: column; grid-auto-columns: 78%; grid-template-columns: none;
+        overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-top: 28px; padding-bottom: 6px;
+      }
+      .fotos-fila .foto { min-height: 200px; scroll-snap-align: start; }
+      .sellos { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .sello { padding: 14px; }
+      .sello .foto { min-height: 110px; padding: 10px; margin-bottom: 10px; }
+      .sello .foto small { display: none; }
+      .sello h3 { font-size: 19px; }
+      .sello p { font-size: 15px; }
+      #arriba { right: 12px; bottom: 14px; width: 66px; height: 62px; border-radius: 14px; border: 0; }
+      body:has(#arriba:not([hidden])) .wa-flotante { right: 86px; padding: 12px 14px; font-size: 19px; white-space: nowrap; gap: 8px; }
       .wa-flotante {
         display: flex; position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 40;
         box-shadow: 0 6px 20px rgba(0,0,0,.28);
@@ -256,6 +308,12 @@
         </a>
       </div>
     </div>
+    <nav class="menu" aria-label="Menú">
+      <a href="#productos"><span lang="es">Productos</span><span lang="en">Products</span></a>
+      <a href="#donde"><span lang="es">Ubicación</span><span lang="en">Location</span></a>
+      <a href="#comprar"><span lang="es">Pedidos</span><span lang="en">Delivery</span></a>
+      <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+    </nav>
   </header>
 
   <main id="inicio">
@@ -409,7 +467,7 @@
           <h2><span lang="es">Nuestros productos</span><span lang="en">Our products</span></h2>
           <p><span lang="es">Precios en dólares y colones.</span><span lang="en">Prices in US dollars and Costa Rican colones.</span></p>
         </div>
-        <nav class="categorias" id="categorias" aria-label="Categorías"></nav>
+        <p class="ayuda"><span lang="es">Toque una categoría para ver sus productos y precios ▾</span><span lang="en">Tap a category to see its products and prices ▾</span></p>
         <div id="lista-productos"></div>
         <p class="nota">
           <span lang="es">Los productos marcados “De temporada” dependen de la cosecha. Para confirmar disponibilidad, escríbanos por WhatsApp.</span>
@@ -528,6 +586,8 @@
     <p>© 2026 Cielo Verde</p>
   </footer>
 
+  <a id="arriba" href="#inicio" hidden><b aria-hidden="true">↑</b><span lang="es">Arriba</span><span lang="en">Top</span></a>
+
   <a class="boton boton-wa wa-flotante js-wa" href="https://wa.me/50663685993">
     <svg aria-hidden="true"><use href="#i-wa"/></svg>
     <span lang="es">Pedir por WhatsApp</span><span lang="en">Order on WhatsApp</span>
@@ -623,14 +683,16 @@
     const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
     // Nombre del archivo de la ilustración: "Champiñón" -> "champinon"
     const archivo = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/).join("-");
-    const nav = document.getElementById("categorias");
     const lista = document.getElementById("lista-productos");
-    nav.innerHTML = categorias.map(c =>
-      `<a href="#cat-${c.id}">${c.icono} <span lang="es">${c.es}</span><span lang="en">${c.en}</span></a>`).join("");
     lista.innerHTML = categorias.map(c => `
       <div class="categoria" id="cat-${c.id}">
-        <h3><span aria-hidden="true">${c.icono}</span> <span lang="es">${c.es}</span><span lang="en">${c.en}</span></h3>
-        <ul class="lista">
+        <h3><button type="button" aria-expanded="false" aria-controls="lista-${c.id}">
+          <span aria-hidden="true">${c.icono}</span>
+          <span class="cat-nombre"><span lang="es">${c.es}</span><span lang="en">${c.en}</span></span>
+          <span class="cuenta">${c.productos.length} <span lang="es">productos</span><span lang="en">items</span></span>
+          <span class="flecha" aria-hidden="true"></span>
+        </button></h3>
+        <ul class="lista" id="lista-${c.id}" hidden>
           ${c.productos.map(([es, en, usd, crc, ues, uen, temp]) => `
             <li>
               <img class="ilustracion" src="img/productos/${archivo(es)}.webp" alt="${esc(es)}" width="96" height="96" loading="lazy">
@@ -646,6 +708,24 @@
             </li>`).join("")}
         </ul>
       </div>`).join("");
+
+    // Abrir una categoría cierra las demás, para que la página no se haga larga
+    lista.querySelectorAll(".categoria h3 button").forEach(btn => btn.addEventListener("click", () => {
+      const abrir = btn.getAttribute("aria-expanded") !== "true";
+      lista.querySelectorAll(".categoria h3 button").forEach(b => {
+        b.setAttribute("aria-expanded", "false");
+        document.getElementById(b.getAttribute("aria-controls")).hidden = true;
+      });
+      if (abrir) {
+        btn.setAttribute("aria-expanded", "true");
+        document.getElementById(btn.getAttribute("aria-controls")).hidden = false;
+        btn.closest(".categoria").scrollIntoView({ block: "start" });
+      }
+    }));
+
+    // Botón para volver arriba
+    const arriba = document.getElementById("arriba");
+    addEventListener("scroll", () => { arriba.hidden = scrollY < 700; }, { passive: true });
 
     // Cambio de idioma (se recuerda la elección)
     const mensajes = {
