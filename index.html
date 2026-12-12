@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cielo Verde Orgánico · Playas del Coco, Guanacaste</title>
+  <meta name="description" content="Productos orgánicos en Playas del Coco, Guanacaste. Vea nuestro catálogo y haga su pedido por WhatsApp.">
+  <style>
+    :root {
+      --verde: #1f5130;
+      --verde-claro: #e8f1e9;
+      --crema: #fbf8f1;
+      --texto: #1c1c1c;
+      --gris: #4a4a4a;
+      --wa: #157a3c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      line-height: 1.6;
+      color: var(--texto);
+      background: var(--crema);
+    }
+    h1, h2, h3, .boton, nav a {
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    }
+    a { color: var(--verde); }
+    .contenedor { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* Encabezado */
+    header {
+      background: #fff;
+      border-bottom: 3px solid var(--verde);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .barra {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 14px 24px; max-width: 1040px; margin: 0 auto;
+    }
+    .marca { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .marca svg { width: 44px; height: 44px; flex: none; }
+    .marca span {
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-weight: 700; font-size: 24px; color: var(--verde); line-height: 1.1;
+    }
+    .marca small { display: block; font-weight: 400; font-size: 15px; color: var(--gris); }
+
+    /* Botones */
+    .boton {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 60px; padding: 14px 28px;
+      font-size: 21px; font-weight: 700; text-decoration: none;
+      border-radius: 12px; border: 3px solid transparent;
+    }
+    .boton svg { width: 28px; height: 28px; flex: none; }
+    .boton-wa { background: var(--wa); color: #fff; }
+    .boton-wa:hover, .boton-wa:focus { background: #0f5e2e; }
+    .boton-borde { background: #fff; color: var(--verde); border-color: var(--verde); }
+    .boton-borde:hover, .boton-borde:focus { background: var(--verde-claro); }
+    .barra .boton { min-height: 52px; padding: 10px 18px; font-size: 18px; }
+    a:focus-visible { outline: 4px solid #e0a100; outline-offset: 3px; }
+
+    /* Portada */
+    .portada {
+      background: var(--verde); color: #fff;
+      padding: 72px 0 80px; text-align: center;
+    }
+    .portada h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.15; margin-bottom: 20px; }
+    .portada p { font-size: clamp(21px, 2.6vw, 26px); max-width: 720px; margin: 0 auto 36px; color: #eef5ef; }
+    .portada .acciones { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+    .portada .boton-borde { border-color: #fff; }
+
+    /* Secciones */
+    section { padding: 72px 0; }
+    section h2 {
+      font-size: clamp(30px, 4vw, 40px); color: var(--verde);
+      margin-bottom: 16px; text-align: center;
+    }
+    .intro { text-align: center; max-width: 720px; margin: 0 auto 44px; color: var(--gris); font-size: 22px; }
+
+    .tarjetas { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .tarjeta {
+      background: #fff; border: 2px solid #d9e4da; border-radius: 16px; padding: 32px 28px;
+    }
+    .tarjeta .icono {
+      width: 64px; height: 64px; border-radius: 50%; background: var(--verde-claro);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+    }
+    .tarjeta .icono svg { width: 34px; height: 34px; }
+    .tarjeta h3 { font-size: 25px; color: var(--verde); margin-bottom: 8px; }
+    .tarjeta p { color: var(--gris); }
+
+    /* Pasos */
+    .fondo-claro { background: var(--verde-claro); }
+    .pasos { list-style: none; display: grid; gap: 20px; max-width: 760px; margin: 0 auto; }
+    .pasos li {
+      display: flex; gap: 22px; align-items: flex-start;
+      background: #fff; border-radius: 16px; padding: 26px 28px;
+    }
+    .numero {
+      flex: none; width: 56px; height: 56px; border-radius: 50%;
+      background: var(--verde); color: #fff;
+      font: 700 28px "Segoe UI", Arial, sans-serif;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pasos h3 { font-size: 24px; margin-bottom: 4px; }
+    .pasos p { color: var(--gris); }
+    .centrado { text-align: center; margin-top: 40px; }
+
+    /* Contacto */
+    .contacto-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .dato { background: #fff; border-radius: 16px; padding: 28px; border: 2px solid #d9e4da; }
+    .dato h3 { font-size: 20px; text-transform: uppercase; letter-spacing: .05em; color: var(--gris); margin-bottom: 6px; }
+    .dato .grande { font-size: 28px; font-weight: 700; font-family: "Segoe UI", Arial, sans-serif; color: var(--texto); }
+    .dato a.grande { color: var(--verde); }
+    .redes { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+    .redes a { font-size: 22px; font-weight: 700; font-family: "Segoe UI", Arial, sans-serif; }
+
+    footer { background: var(--verde); color: #e2ece3; text-align: center; padding: 36px 24px; font-size: 18px; }
+
+    /* Botón fijo de WhatsApp en celular */
+    .wa-flotante { display: none; }
+    @media (max-width: 640px) {
+      body { font-size: 19px; }
+      .barra .boton { display: none; }
+      .portada { padding: 52px 0 60px; }
+      .portada .boton { width: 100%; }
+      section { padding: 56px 0; }
+      .pasos li { flex-direction: column; gap: 12px; }
+      .wa-flotante {
+        display: flex; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 20;
+        box-shadow: 0 6px 20px rgba(0,0,0,.25);
+      }
+      footer { padding-bottom: 110px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ícono reutilizable de WhatsApp -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+    <symbol id="i-hoja" viewBox="0 0 24 24"><path fill="currentColor" d="M20 3S9 2 5.5 8.5C3 13 5 17.5 5 17.5L3 21l1.4.6 1.8-3.1C8 19.5 13 20 16.5 16 21 11 20 3 20 3Zm-3.6 11.3c-2.4 2.8-5.8 3-8 2.4 2-3.4 4.7-6.2 8-8.2-3.8 1.2-6.6 3.8-8.7 6.8-.5-1.6-.6-4 .7-6.4C11 4.6 17.4 4.8 18.1 4.9c.1 1 .5 6.4-1.7 9.4Z"/></symbol>
+  </svg>
+
+  <header>
+    <div class="barra">
+      <a class="marca" href="#inicio" aria-label="Cielo Verde Orgánico, inicio">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" fill="#1f5130"/>
+          <path d="M34 13s-11-1-15 6c-2.6 4.6-.6 9.4-.6 9.4L16 33l1.6.7 1.7-3c2 1 7 1.6 10.6-2.6C34.3 23 34 13 34 13Z" fill="#cfe6c4"/>
+        </svg>
+        <span>Cielo Verde<small>Orgánico · Playas del Coco</small></span>
+      </a>
+      <a class="boton boton-wa" href="https://wa.me/50663685993">
+        <svg aria-hidden="true"><use href="#i-wa"/></svg> Escríbanos
+      </a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <div class="portada">
+      <div class="contenedor">
+        <h1>Productos orgánicos,<br>frescos y de confianza</h1>
+        <p>Desde Playas del Coco, Guanacaste. Vea nuestro catálogo y haga su pedido por WhatsApp de forma sencilla.</p>
+        <div class="acciones">
+          <a class="boton boton-wa" href="https://wa.me/c/50663685993">
+            <svg aria-hidden="true"><use href="#i-wa"/></svg> Ver catálogo
+          </a>
+          <a class="boton boton-borde" href="#como-comprar">¿Cómo comprar?</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="nosotros">
+      <div class="contenedor">
+        <h2>¿Por qué Cielo Verde?</h2>
+        <p class="intro">Un negocio familiar de Guanacaste dedicado a ofrecerle productos orgánicos para el cuidado de su salud y la de su familia.</p>
+        <div class="tarjetas">
+          <div class="tarjeta">
+            <div class="icono" style="color:var(--verde)"><svg aria-hidden="true"><use href="#i-hoja"/></svg></div>
+            <h3>Orgánico</h3>
+            <p>Productos naturales, pensados para una alimentación más sana.</p>
+          </div>
+          <div class="tarjeta">
+            <div class="icono" style="color:var(--verde)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></div>
+            <h3>De aquí</h3>
+            <p>Un negocio local de Playas del Coco, Guanacaste.</p>
+          </div>
+          <div class="tarjeta">
+            <div class="icono" style="color:var(--verde)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4 7.2 4c2 0 3.6 1.1 4.8 2.7C13.2 5.1 14.8 4 16.8 4 20.6 4 23 8 21.5 11.7 19.5 16.4 12 21 12 21Z"/></svg></div>
+            <h3>Atención familiar</h3>
+            <p>Le atendemos personalmente y con gusto respondemos sus preguntas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-comprar" class="fondo-claro">
+      <div class="contenedor">
+        <h2>¿Cómo hacer su pedido?</h2>
+        <p class="intro">Es fácil. Solo necesita WhatsApp en su teléfono.</p>
+        <ol class="pasos">
+          <li>
+            <span class="numero">1</span>
+            <div>
+              <h3>Vea el catálogo</h3>
+              <p>Toque el botón verde <strong>“Ver catálogo”</strong> para ver nuestros productos y precios en WhatsApp.</p>
+            </div>
+          </li>
+          <li>
+            <span class="numero">2</span>
+            <div>
+              <h3>Escríbanos</h3>
+              <p>Envíenos un mensaje con los productos que desea. También puede llamarnos al <strong>6368-5993</strong>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="numero">3</span>
+            <div>
+              <h3>Coordinamos con usted</h3>
+              <p>Le confirmamos su pedido y acordamos la forma de entrega.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="centrado">
+          <a class="boton boton-wa" href="https://wa.me/c/50663685993">
+            <svg aria-hidden="true"><use href="#i-wa"/></svg> Ver catálogo en WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="contenedor">
+        <h2>Contáctenos</h2>
+        <p class="intro">Estamos para servirle.</p>
+        <div class="contacto-grid">
+          <div class="dato">
+            <h3>WhatsApp y teléfono</h3>
+            <a class="grande" href="https://wa.me/50663685993">+506 6368-5993</a>
+            <p style="margin-top:8px"><a href="tel:+50663685993">Llamar ahora</a></p>
+          </div>
+          <div class="dato">
+            <h3>Ubicación</h3>
+            <p class="grande">Playas del Coco</p>
+            <p>Guanacaste, Costa Rica</p>
+          </div>
+          <div class="dato">
+            <h3>Redes sociales</h3>
+            <div class="redes">
+              <a href="https://www.facebook.com/cieloverdeorganico">Facebook</a>
+              <a href="https://www.instagram.com/cieloverdeorganico/">Instagram</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Cielo Verde Orgánico · Playas del Coco, Guanacaste, Costa Rica</p>
+  </footer>
+
+  <a class="boton boton-wa wa-flotante" href="https://wa.me/50663685993">
+    <svg aria-hidden="true"><use href="#i-wa"/></svg> Pedir por WhatsApp
+  </a>
+
+</body>
+</html>
