@@ -139,7 +139,10 @@
       padding: 14px 24px; display: flex; align-items: center; gap: 12px;
     }
     .lista { list-style: none; background: #fff; border: 2px solid var(--borde); border-top: 0; border-radius: 0 0 14px 14px; }
-    .lista li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 24px; }
+    .lista li { display: flex; align-items: center; gap: 18px; padding: 12px 24px; }
+    .lista .ilustracion { width: 96px; height: 96px; flex: none; border-radius: 12px; background: #fff; }
+    .lista .nombre { flex: 1; min-width: 0; line-height: 1.35; }
+    .lista .precio { line-height: 1.35; }
     .lista li + li { border-top: 1px solid #e6ede0; }
     .lista .nombre b { display: block; font-size: 21px; }
     .lista .nombre span { font-size: 17px; color: var(--gris); }
@@ -210,7 +213,10 @@
       section { padding: 56px 0; }
       .fotos-fila { grid-template-columns: 1fr; }
       .mision, .tarjeta { padding: 26px; }
-      .lista li { padding: 14px 16px; }
+      .lista li { padding: 10px 14px; gap: 12px; }
+      .lista .ilustracion { width: 76px; height: 76px; }
+      .lista .precio { white-space: normal; max-width: 34%; }
+      .lista .precio small { display: block; font-size: 15px; }
       .categoria h3 { font-size: 24px; padding: 12px 16px; }
       .wa-flotante {
         display: flex; position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 40;
@@ -613,6 +619,8 @@
     ];
 
     const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    // Nombre del archivo de la ilustración: "Champiñón" -> "champinon"
+    const archivo = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/).join("-");
     const nav = document.getElementById("categorias");
     const lista = document.getElementById("lista-productos");
     nav.innerHTML = categorias.map(c =>
@@ -623,6 +631,7 @@
         <ul class="lista">
           ${c.productos.map(([es, en, usd, crc, ues, uen, temp]) => `
             <li>
+              <img class="ilustracion" src="img/productos/${archivo(es)}.webp" alt="${esc(es)}" width="96" height="96" loading="lazy">
               <div class="nombre">
                 <b lang="es">${esc(es)}</b><b lang="en">${esc(en)}</b>
                 <span lang="es">${esc(en)}</span><span lang="en">${esc(es)}</span>

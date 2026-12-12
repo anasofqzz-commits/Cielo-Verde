@@ -21,3 +21,14 @@ Guarde cada foto en la carpeta `img/` con estos nombres exactos. La página la m
 ## Precios
 
 Los productos y precios están en la lista `categorias`, al final de `index.html`.
+
+## Ilustraciones de los productos
+
+Están en `img/productos/` (una por producto, formato WebP, fondo blanco).
+Se generan con código, sin servicios externos:
+
+```bash
+python3 tools/ilustraciones.py   # dibuja los SVG
+node tools/hoja_contacto.js      # hoja con todas, para revisar (capturas/ilustraciones.png)
+node tools/exportar.js           # convierte a PNG; luego a WebP (ver comentario en el archivo)
+```
