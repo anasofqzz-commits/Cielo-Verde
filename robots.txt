@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /tools/
 
-Sitemap: https://anasofqzz-commits.github.io/Cielo-Verde/sitemap.xml
+Sitemap: https://cieloverde.pages.dev/sitemap.xml
