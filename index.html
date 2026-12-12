@@ -7,7 +7,46 @@
   <meta name="claude:search" content="Sitio web bilingüe (español e inglés) de una finca orgánica familiar que vende verduras, frutas, hierbas, hongos y granos en una feria dominical de playa. Muestra la historia de la finca, sus sellos, la lista de productos con ilustraciones y precios en dólares y colones, el lugar y horario de la feria, las zonas de entrega y botones para pedir por WhatsApp. Diseño verde y blanco con letra grande y fácil de leer.">
 
   <meta name="description" content="Cielo Verde: finca orgánica y libre de agroquímicos en Escazú. Todos los domingos en Coco Sunday Market, de 9 a.m. a 2 p.m. Entregas en El Coco, Panamá, Hermosa, Ocotal, Sardinal y Artola.">
-  <link rel="icon" href="img/logo.jpg">
+  <meta name="robots" content="index, follow">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <link rel="canonical" href="https://anasofqzz-commits.github.io/Cielo-Verde/">
+  <meta name="theme-color" content="#24561a">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="img/logo.webp" as="image">
+  <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, Instagram) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cielo Verde">
+  <meta property="og:title" content="Cielo Verde · Productos orgánicos cada domingo en Coco Sunday Market">
+  <meta property="og:description" content="Finca orgánica familiar de Escazú. Domingos de 9 a.m. a 2 p.m. en Coco Sunday Market. Entregas a domicilio y pedidos por WhatsApp al 6368-5993.">
+  <meta property="og:url" content="https://anasofqzz-commits.github.io/Cielo-Verde/">
+  <meta property="og:image" content="https://anasofqzz-commits.github.io/Cielo-Verde/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo de Cielo Verde y el texto: productos 100% orgánicos de nuestra finca">
+  <meta property="og:locale" content="es_CR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="artifact-thumbnail" href="img/og-image.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Cielo Verde",
+    "description": "Finca orgánica y libre de agroquímicos en Escazú. Vende cada domingo en Coco Sunday Market, Playas del Coco, y hace entregas a domicilio.",
+    "url": "https://anasofqzz-commits.github.io/Cielo-Verde/",
+    "logo": "https://anasofqzz-commits.github.io/Cielo-Verde/img/icon-512.png",
+    "image": "https://anasofqzz-commits.github.io/Cielo-Verde/img/og-image.jpg",
+    "telephone": "+506 6368-5993",
+    "priceRange": "$",
+    "paymentAccepted": "Efectivo, SINPE Móvil, Dólares",
+    "address": { "@type": "PostalAddress", "addressLocality": "Escazú", "addressRegion": "San José", "addressCountry": "CR" },
+    "areaServed": ["El Coco", "Playa Panamá", "Playa Hermosa", "Ocotal", "Sardinal", "Artola"],
+    "sameAs": ["https://www.facebook.com/cieloverdeorganico", "https://www.instagram.com/cieloverdeorganico/"]
+  }
+  </script>
   <style>
     :root {
       --verde: #24561a;        /* texto y fondos oscuros (buen contraste) */
@@ -223,6 +262,46 @@
 
     .wa-flotante { display: none; }
 
+    /* Formulario de pedido rápido */
+    .pedido { max-width: 720px; margin: 48px auto 0; background: var(--verde-suave); border: 2px solid var(--borde); border-radius: 20px; padding: 36px; }
+    .pedido h3 { font-size: 28px; color: var(--verde); margin-bottom: 6px; }
+    .pedido > p { color: var(--gris); margin-bottom: 20px; }
+    .pedido label { display: block; font-weight: 700; font-size: 20px; margin: 16px 0 6px; }
+    .pedido input, .pedido select, .pedido textarea {
+      width: 100%; font: inherit; font-size: 20px; color: var(--texto); background: #fff;
+      border: 2px solid #7f9a70; border-radius: 10px; padding: 12px 14px; min-height: 56px;
+    }
+    .pedido textarea { resize: vertical; }
+    .pedido input:focus, .pedido select:focus, .pedido textarea:focus { outline: 4px solid #e0a100; outline-offset: 1px; }
+    .pedido [aria-invalid="true"] { border: 3px solid #b3261e; }
+    .pedido .error { color: #b3261e; font-weight: 700; font-size: 18px; min-height: 0; margin-top: 4px; }
+    .pedido .error:empty { display: none; }
+    .pedido button { margin-top: 24px; width: 100%; cursor: pointer; font-family: inherit; }
+    .pedido .listo { margin-top: 20px; background: #fff; border: 3px solid var(--wa); border-radius: 14px; padding: 20px; text-align: center; }
+    .pedido .listo p { margin-bottom: 14px; }
+    .pedido .listo .boton { width: 100%; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    /* Pie de página: enlaces legales */
+    footer .legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 14px 0; }
+    footer .legal a { color: #fff; font-weight: 700; padding: 8px 4px; display: inline-block; }
+    footer .legal a[hidden] { display: none; }
+
+    /* Aviso de cookies */
+    #aviso-cookies {
+      position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60; max-width: 760px; margin: 0 auto;
+      background: #fff; color: var(--texto); border: 3px solid var(--verde); border-radius: 16px; padding: 20px 22px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.3); display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center;
+    }
+    #aviso-cookies p { flex: 1 1 320px; font-size: 19px; }
+    #aviso-cookies div { display: flex; gap: 10px; flex-wrap: wrap; }
+    #aviso-cookies button {
+      font: inherit; font-weight: 700; font-size: 19px; min-height: 52px; padding: 10px 24px; border-radius: 10px;
+      border: 3px solid var(--verde); cursor: pointer;
+    }
+    #aviso-cookies button[data-c="si"] { background: var(--verde); color: #fff; }
+    #aviso-cookies button[data-c="no"] { background: #fff; color: var(--verde); }
+
     /* ---------- Celular y tableta ---------- */
     @media (max-width: 900px) {
       .portada .contenedor, .historia, .donde { grid-template-columns: 1fr; }
@@ -277,6 +356,9 @@
         box-shadow: 0 6px 20px rgba(0,0,0,.28);
       }
       footer { padding-bottom: 110px; }
+      .pedido { padding: 22px 18px; margin-top: 32px; }
+      .historia > *, .portada .contenedor > *, .donde > * { min-width: 0; }
+      .reloj { flex-direction: column; align-items: flex-start; gap: 8px; }
     }
   </style>
 </head>
@@ -296,7 +378,7 @@
 
   <header>
     <div class="barra">
-      <a class="logo" href="#inicio"><img src="img/logo.jpg" alt="Cielo Verde, finca agroecológica y orgánica"></a>
+      <a class="logo" href="#inicio"><img src="img/logo.webp" width="360" height="398" alt="Cielo Verde, finca agroecológica y orgánica" fetchpriority="high"></a>
       <div class="barra-der">
         <div class="idioma" role="group" aria-label="Idioma / Language">
           <button type="button" data-lang="es" aria-pressed="true">ES</button>
@@ -334,7 +416,7 @@
           <div class="acciones">
             <a class="boton boton-wa js-wa" href="https://wa.me/50663685993">
               <svg aria-hidden="true"><use href="#i-wa"/></svg>
-              <span lang="es">Hacer un pedido</span><span lang="en">Place an order</span>
+              <span lang="es">Pedir por WhatsApp</span><span lang="en">Order on WhatsApp</span>
             </a>
             <a class="boton boton-borde" href="#productos"><span lang="es">Ver productos y precios</span><span lang="en">See products &amp; prices</span></a>
           </div>
@@ -543,12 +625,50 @@
           <li>📱 SINPE Móvil</li>
           <li><span lang="es">💲 Dólares</span><span lang="en">💲 US dollars</span></li>
         </ul>
-        <div class="centrado">
-          <a class="boton boton-wa js-wa" href="https://wa.me/50663685993">
+        <form id="pedido" class="pedido" novalidate>
+          <h3><span lang="es">Pedido rápido</span><span lang="en">Quick order</span></h3>
+          <p><span lang="es">Llene estos datos y le preparamos el mensaje para enviarlo por WhatsApp.</span><span lang="en">Fill in your details and we will prepare the WhatsApp message for you.</span></p>
+
+          <label for="f-nombre"><span lang="es">Su nombre</span><span lang="en">Your name</span></label>
+          <input id="f-nombre" name="nombre" autocomplete="name" maxlength="60" required aria-describedby="e-nombre">
+          <p class="error" id="e-nombre" aria-live="polite"></p>
+
+          <label for="f-zona"><span lang="es">Zona de entrega</span><span lang="en">Delivery area</span></label>
+          <select id="f-zona" name="zona" required aria-describedby="e-zona">
+            <option value="" id="f-zona-vacia">—</option>
+            <option>El Coco</option><option>Panamá</option><option>Hermosa</option>
+            <option>Ocotal</option><option>Sardinal</option><option>Artola</option>
+          </select>
+          <p class="error" id="e-zona" aria-live="polite"></p>
+
+          <label for="f-direccion"><span lang="es">Dirección o seña</span><span lang="en">Address or directions</span></label>
+          <input id="f-direccion" name="direccion" autocomplete="street-address" maxlength="150" required aria-describedby="e-direccion">
+          <p class="error" id="e-direccion" aria-live="polite"></p>
+
+          <label for="f-productos"><span lang="es">¿Qué productos desea?</span><span lang="en">What would you like to order?</span></label>
+          <textarea id="f-productos" name="productos" rows="4" maxlength="800" required aria-describedby="e-productos"></textarea>
+          <p class="error" id="e-productos" aria-live="polite"></p>
+
+          <!-- Trampa para robots de spam: las personas no ven este campo -->
+          <div class="hp" aria-hidden="true">
+            <label for="f-web">No llene este campo</label>
+            <input id="f-web" name="sitio_web" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button type="submit" class="boton boton-wa">
             <svg aria-hidden="true"><use href="#i-wa"/></svg>
-            <span lang="es">Hacer mi pedido por WhatsApp</span><span lang="en">Order on WhatsApp</span>
-          </a>
-        </div>
+            <span lang="es">Preparar mi mensaje</span><span lang="en">Prepare my message</span>
+          </button>
+
+          <div id="f-listo" class="listo" hidden>
+            <p><strong><span lang="es">¡Listo! Su mensaje está preparado.</span><span lang="en">Done! Your message is ready.</span></strong>
+              <span lang="es">Toque el botón para abrir WhatsApp y enviarlo.</span><span lang="en">Tap the button to open WhatsApp and send it.</span></p>
+            <a id="f-enviar" class="boton boton-wa" href="https://wa.me/50663685993" target="_blank" rel="noopener" data-ubicacion="formulario">
+              <svg aria-hidden="true"><use href="#i-wa"/></svg>
+              <span lang="es">Enviar por WhatsApp</span><span lang="en">Send on WhatsApp</span>
+            </a>
+          </div>
+        </form>
       </div>
     </section>
 
@@ -581,8 +701,13 @@
   </main>
 
   <footer>
-    <img src="img/logo.jpg" alt="Cielo Verde">
+    <img src="img/logo.webp" width="360" height="398" alt="Cielo Verde" loading="lazy">
     <p><span lang="es">Finca orgánica y libre de agroquímicos · Escazú, Costa Rica</span><span lang="en">Organic, chemical-free farm · Escazú, Costa Rica</span></p>
+    <nav class="legal" aria-label="Información legal">
+      <a href="privacidad.html"><span lang="es">Política de privacidad</span><span lang="en">Privacy policy</span></a>
+      <a href="terminos.html"><span lang="es">Términos y condiciones</span><span lang="en">Terms and conditions</span></a>
+      <a href="#" class="js-cookies"><span lang="es">Preferencias de cookies</span><span lang="en">Cookie preferences</span></a>
+    </nav>
     <p>© 2026 Cielo Verde</p>
   </footer>
 
@@ -727,33 +852,84 @@
     const arriba = document.getElementById("arriba");
     addEventListener("scroll", () => { arriba.hidden = scrollY < 700; }, { passive: true });
 
-    // Cambio de idioma (se recuerda la elección)
-    const mensajes = {
-      es: "Hola Cielo Verde, quisiera hacer un pedido.",
-      en: "Hello Cielo Verde, I would like to place an order.",
+    // Al cambiar de idioma (ver js/comun.js): mensaje de WhatsApp y textos del formulario
+    const WA = "https://wa.me/50663685993";
+    const textos = {
+      es: {
+        saludo: "Hola Cielo Verde, quisiera hacer un pedido.",
+        zona: "Elija su zona", ejemplo: "Ej.: 2 lechugas romanas, 1 kg de tomate, 1 albahaca",
+        nombre: "Escriba su nombre.", zonaE: "Elija su zona de entrega.", direccion: "Escriba su dirección o una seña.",
+        productos: "Escriba los productos que desea.", rapido: "Espere un momento e intente de nuevo.",
+        n: "Nombre", z: "Zona", d: "Dirección", p: "Pedido",
+      },
+      en: {
+        saludo: "Hello Cielo Verde, I would like to place an order.",
+        zona: "Choose your area", ejemplo: "E.g.: 2 romaine lettuces, 1 kg of tomatoes, 1 basil",
+        nombre: "Please enter your name.", zonaE: "Please choose your delivery area.", direccion: "Please enter your address or directions.",
+        productos: "Please list the products you want.", rapido: "Please wait a moment and try again.",
+        n: "Name", z: "Area", d: "Address", p: "Order",
+      },
     };
-    function ponerIdioma(lang) {
-      document.documentElement.className = lang;
-      document.documentElement.lang = lang;
-      document.querySelectorAll(".idioma button").forEach(b =>
-        b.setAttribute("aria-pressed", b.dataset.lang === lang));
-      document.querySelectorAll(".js-wa").forEach(a =>
-        a.href = "https://wa.me/50663685993?text=" + encodeURIComponent(mensajes[lang]));
-      try { localStorage.setItem("idioma", lang); } catch (e) {}
-    }
-    document.querySelectorAll(".idioma button").forEach(b =>
-      b.addEventListener("click", () => ponerIdioma(b.dataset.lang)));
-    let inicial = "es";
-    try { inicial = localStorage.getItem("idioma") || (navigator.language.startsWith("es") ? "es" : "en"); } catch (e) {}
-    ponerIdioma(inicial);
+    const t = () => textos[window.cvIdioma ? cvIdioma() : "es"];
+    document.addEventListener("idioma", () => {
+      document.querySelectorAll(".js-wa").forEach(a => a.href = WA + "?text=" + encodeURIComponent(t().saludo));
+      document.getElementById("f-zona-vacia").textContent = t().zona;
+      document.getElementById("f-productos").placeholder = t().ejemplo;
+      form.querySelectorAll("[aria-invalid=true]").forEach(validarCampo);
+    });
 
-    // Fotos: si el archivo existe en img/, reemplaza el espacio marcado automáticamente.
+    // Formulario de pedido rápido: valida, filtra spam y arma el mensaje de WhatsApp
+    const form = document.getElementById("pedido");
+    const abierto = Date.now();
+    const reglas = {
+      "f-nombre": v => v.length >= 2 || "nombre",
+      "f-zona": v => v !== "" || "zonaE",
+      "f-direccion": v => v.length >= 4 || "direccion",
+      "f-productos": v => v.length >= 3 || "productos",
+    };
+    const limpio = el => el.value.replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "").trim();
+    function validarCampo(el) {
+      const r = reglas[el.id](limpio(el));
+      const error = document.getElementById("e-" + el.id.slice(2));
+      el.setAttribute("aria-invalid", r === true ? "false" : "true");
+      error.textContent = r === true ? "" : t()[r];
+      return r === true;
+    }
+    Object.keys(reglas).forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener("blur", () => { if (limpio(el) || el.getAttribute("aria-invalid")) validarCampo(el); });
+      el.addEventListener("input", () => { if (el.getAttribute("aria-invalid") === "true") validarCampo(el); });
+    });
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const listo = document.getElementById("f-listo");
+      listo.hidden = true;
+      // Spam: campo trampa lleno o envío en menos de 3 segundos
+      if (document.getElementById("f-web").value) return;
+      if (Date.now() - abierto < 3000) { document.getElementById("e-productos").textContent = t().rapido; return; }
+      const campos = Object.keys(reglas).map(id => document.getElementById(id));
+      const malos = campos.filter(el => !validarCampo(el));
+      if (malos.length) { malos[0].focus(); return; }
+      const [n, z, d, p] = campos.map(limpio);
+      const x = t();
+      const mensaje = `${x.saludo}\n\n${x.n}: ${n}\n${x.z}: ${z}\n${x.d}: ${d}\n${x.p}:\n${p}`;
+      document.getElementById("f-enviar").href = WA + "?text=" + encodeURIComponent(mensaje);
+      listo.hidden = false;
+      listo.scrollIntoView({ block: "center" });
+      if (window.cvEvento) cvEvento("formulario_pedido", { zona: z });
+    });
+
+    // Fotos reales: cuando una foto esté en img/, agregue su nombre aquí y aparecerá en su espacio.
+    const FOTOS_LISTAS = [];  // ej.: ["puesto-feria.jpg", "fundadores.jpg"]
     document.querySelectorAll(".foto[data-foto]").forEach(div => {
+      if (!FOTOS_LISTAS.includes(div.dataset.foto)) return;
       const img = new Image();
       img.alt = div.querySelector("strong").textContent.replace(/^Foto:\s*/, "");
+      img.loading = "lazy";
       img.onload = () => div.appendChild(img);
       img.src = "img/" + div.dataset.foto;
     });
   </script>
+  <script src="js/comun.js"></script>
 </body>
 </html>

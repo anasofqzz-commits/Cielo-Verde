@@ -1,1 +1,9 @@
 capturas/
+# Nunca subir claves ni secretos
+.env
+.env.*
+*.key
+*.pem
+secrets*
+credentials*
+node_modules/
