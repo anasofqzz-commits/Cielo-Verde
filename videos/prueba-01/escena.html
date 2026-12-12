@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cielo Verde · video de prueba</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body {
+    font-family: "Inter Display", "Inter", sans-serif;
+    background: #f6f6f2;
+    color: #161a14;
+    -webkit-font-smoothing: antialiased;
+  }
+  #fondo {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 45%, #ffffff 0%, #f6f6f2 60%, #ecede6 100%);
+  }
+  .capa { position: absolute; inset: 0; will-change: opacity, filter, transform; }
+  .linea { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; }
+  .p { display: inline-block; will-change: opacity, filter, transform; }
+  .verde { color: #35771f; }
+
+  /* Escena 1 */
+  #e1 .l1, #e1 .l2 { font-size: 96px; font-weight: 600; letter-spacing: -2.5px; }
+  #e1 .l1 { top: 800px; }
+  #e1 .l2 { top: 920px; }
+
+  /* Escena 2 */
+  #e2 .a { top: 660px; font-size: 72px; font-weight: 500; color: #5d6359; letter-spacing: -1.5px; }
+  #e2 .b { top: 760px; font-size: 260px; font-weight: 800; letter-spacing: -10px; color: #35771f; }
+  #e2 .c { top: 1100px; font-size: 52px; font-weight: 500; color: #5d6359; letter-spacing: -1px; }
+
+  /* Escena 3 */
+  #contador { top: 330px; font-size: 170px; font-weight: 800; letter-spacing: -7px; font-variant-numeric: tabular-nums; }
+  #e3 .sub { top: 545px; font-size: 56px; font-weight: 500; color: #5d6359; letter-spacing: -1px; }
+  #tarjeta {
+    position: absolute; left: 50%; top: 1080px;
+    width: 560px; height: 560px; transform: translate(-50%, -50%);
+    background: #fff; border-radius: 64px; overflow: hidden;
+    box-shadow: 0 40px 90px rgba(30, 50, 20, .14), 0 8px 24px rgba(30, 50, 20, .08);
+  }
+  #tarjeta .prod {
+    position: absolute; left: 50%; top: 50%; width: 420px; height: 420px;
+    transform: translate(-50%, -50%); object-fit: contain; will-change: opacity, filter, transform;
+  }
+  #tarjeta .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  #nombre { top: 1410px; font-size: 54px; font-weight: 600; letter-spacing: -1px; color: #24561a; }
+
+  /* Escena 4 */
+  #e4 img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform, opacity; }
+  #e4 .sombra { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(10,20,6,.72) 100%); }
+  #e4 .t1, #e4 .t2 { color: #fff; font-weight: 700; letter-spacing: -3px; font-size: 96px; text-shadow: 0 4px 30px rgba(0,0,0,.25); }
+  #e4 .s1, #e4 .s2 { color: rgba(255,255,255,.88); font-weight: 500; font-size: 52px; letter-spacing: -1px; }
+  #e4 .t1, #e4 .t2 { top: 1440px; }
+  #e4 .s1, #e4 .s2 { top: 1570px; }
+
+  /* Escena 5 */
+  #e5 .titulo { top: 470px; font-size: 140px; font-weight: 800; letter-spacing: -6px; }
+  .chip {
+    position: absolute; left: 50%; height: 132px; padding: 0 56px 0 36px;
+    display: flex; align-items: center; gap: 28px; white-space: nowrap;
+    background: #fff; border-radius: 66px; font-size: 50px; font-weight: 600; letter-spacing: -1px;
+    box-shadow: 0 24px 60px rgba(30, 50, 20, .12), 0 4px 14px rgba(30, 50, 20, .06);
+    will-change: opacity, filter, transform;
+  }
+  .chip i {
+    width: 72px; height: 72px; border-radius: 50%; background: #35771f; flex: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .chip i svg { width: 40px; height: 40px; }
+  #mag { position: absolute; left: 50%; top: 1460px; width: 560px; transform: translateX(-50%);  }
+
+  /* Escena 6 */
+  #logo { position: absolute; left: 50%; top: 380px; width: 520px; transform: translateX(-50%);  }
+  #boton {
+    position: absolute; left: 50%; top: 1060px; transform: translateX(-50%);
+    height: 150px; padding: 0 70px; border-radius: 75px; background: #157a3c; color: #fff;
+    display: flex; align-items: center; gap: 26px; white-space: nowrap;
+    font-size: 58px; font-weight: 700; letter-spacing: -1px;
+    box-shadow: 0 30px 70px rgba(21, 122, 60, .35);
+  }
+  #boton svg { width: 66px; height: 66px; }
+  #e6 .num { top: 1250px; font-size: 64px; font-weight: 700; letter-spacing: -1px; color: #157a3c; }
+  #e6 .dia { top: 1380px; font-size: 44px; font-weight: 500; color: #5d6359; }
+  #e6 .web { top: 1450px; font-size: 44px; font-weight: 500; color: #5d6359; }
+</style>
+</head>
+<body>
+<div id="fondo"></div>
+
+<!-- 1. Gancho -->
+<div class="capa" id="e1">
+  <div class="linea l1"></div>
+  <div class="linea l2"></div>
+</div>
+
+<!-- 2. Respuesta -->
+<div class="capa" id="e2">
+  <div class="linea a"></div>
+  <div class="linea b"></div>
+  <div class="linea c"></div>
+</div>
+
+<!-- 3. Productos -->
+<div class="capa" id="e3">
+  <div class="linea" id="contador">0</div>
+  <div class="linea sub"></div>
+  <div id="tarjeta"><img class="foto" src="../../img/finca-1.jpg"></div>
+  <div class="linea" id="nombre"></div>
+</div>
+
+<!-- 4. La finca y la familia -->
+<div class="capa" id="e4">
+  <img id="f1" src="../../img/finca-1.jpg">
+  <img id="f2" src="../../img/fundadores.jpg">
+  <div class="sombra"></div>
+  <div class="linea t1"></div><div class="linea s1"></div>
+  <div class="linea t2"></div><div class="linea s2"></div>
+</div>
+
+<!-- 5. Prueba -->
+<div class="capa" id="e5">
+  <div class="linea titulo"></div>
+  <img id="mag" src="recursos/mag.png">
+</div>
+
+<!-- 6. Acción -->
+<div class="capa" id="e6">
+  <img id="logo" src="recursos/logo.png">
+  <div id="boton">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+    <span>Pida por WhatsApp</span>
+  </div>
+  <div class="linea num">6368-5993</div>
+  <div class="linea dia">Domingos 9 a.m. · Coco Sunday Market</div>
+  <div class="linea web">cieloverde.pages.dev</div>
+</div>
+
+<script>
+/* ---------- utilidades de tiempo ---------- */
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const outQuint = x => 1 - Math.pow(1 - x, 5);
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const inOutCubic = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const inCubic = x => x * x * x;
+const lerp = (a, b, k) => a + (b - a) * k;
+/* resorte suave, sin rebote exagerado */
+const spring = x => x >= 1 ? 1 : 1 - Math.exp(-6.5 * x) * Math.cos(5.2 * x);
+
+function estilo(el, { o = 1, blur = 0, x = 0, y = 0, s = 1, extra = '' }) {
+  el.style.opacity = o;
+  el.style.filter = blur > 0.05 ? `blur(${blur}px)` : 'none';
+  el.style.transform = `${extra} translate(${x}px, ${y}px) scale(${s})`;
+}
+
+/* entrada de una pieza: desenfoque que se aclara y sube un poco */
+function entrada(el, t, inicio, dur = .7, dist = 34, blurMax = 16, extra = '') {
+  const k = outQuint(prog(t, inicio, inicio + dur));
+  estilo(el, { o: k, blur: (1 - k) * blurMax, y: (1 - k) * dist, extra });
+  return k;
+}
+
+/* salida de una escena completa */
+function salida(capa, t, inicio, dur = .38) {
+  const k = inCubic(prog(t, inicio, inicio + dur));
+  capa.style.opacity = 1 - k;
+  capa.style.filter = k > 0.01 ? `blur(${k * 18}px)` : 'none';
+  capa.style.transform = `scale(${1 - k * .04})`;
+}
+
+function visible(capa, t, a, b) {
+  const v = t >= a && t < b;
+  capa.style.display = v ? 'block' : 'none';
+  if (v) { capa.style.opacity = 1; capa.style.filter = 'none'; capa.style.transform = 'none'; }
+  return v;
+}
+
+/* separa un texto en palabras animables; *palabra* = verde */
+function palabras(el, texto) {
+  el.innerHTML = texto.split(' ').map(w => {
+    const verde = w.startsWith('*');
+    w = w.replace(/\*/g, '');
+    return `<span class="p${verde ? ' verde' : ''}">${w}</span>`;
+  }).join('<span style="display:inline-block;width:.26em"></span>');
+  return [...el.querySelectorAll('.p')];
+}
+
+function revelar(lista, t, inicio, paso = .09, dur = .7) {
+  lista.forEach((w, i) => entrada(w, t, inicio + i * paso, dur));
+}
+
+/* ---------- contenido ---------- */
+const $ = s => document.querySelector(s);
+const E = [1, 2, 3, 4, 5, 6].map(i => $('#e' + i));
+
+const e1l1 = palabras($('#e1 .l1'), '¿Sabe qué le echaron');
+const e1l2 = palabras($('#e1 .l2'), 'a su *lechuga?*');
+const e2a = palabras($('#e2 .a'), 'A la nuestra:');
+const e2b = $('#e2 .b'); e2b.innerHTML = '<span class="p">nada.</span>';
+const e2bw = e2b.querySelector('.p');
+const e2c = palabras($('#e2 .c'), 'Cero agroquímicos. Siempre.');
+
+const e3sub = palabras($('#e3 .sub'), 'productos. Una sola finca.');
+const contador = $('#contador'), tarjeta = $('#tarjeta'), nombre = $('#nombre');
+const foto3 = tarjeta.querySelector('.foto');
+const productos = [
+  ['lechuga-romana', 'Lechuga romana'],
+  ['tomate-de-mesa', 'Tomate'],
+  ['fresa', 'Fresas'],
+  ['kale-morado', 'Kale morado'],
+  ['mostaza-china', 'Mostaza china'],
+  ['hongo-ostra-grande', 'Hongo ostra'],
+  ['aguacate-nacional', 'Aguacate'],
+  ['pina', 'Piña'],
+];
+const imgs = productos.map(([f]) => {
+  const im = document.createElement('img');
+  im.className = 'prod'; im.src = `../../img/productos/${f}.webp`;
+  tarjeta.appendChild(im); return im;
+});
+
+const f1 = $('#f1'), f2 = $('#f2');
+const t1 = palabras($('#e4 .t1'), 'Nuestra finca,');
+const s1 = palabras($('#e4 .s1'), 'en Escazú, Costa Rica.');
+const t2 = palabras($('#e4 .t2'), 'Nuestra familia.');
+const s2 = palabras($('#e4 .s2'), 'Cultivando sin químicos.');
+
+const titulo5 = palabras($('#e5 .titulo'), 'Certificados.');
+const check = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const chips = ['100% orgánico', 'Libre de agroquímicos', 'Buenas Prácticas Agrícolas'].map((txt, i) => {
+  const c = document.createElement('div');
+  c.className = 'chip'; c.style.top = (760 + i * 175) + 'px';
+  c.innerHTML = `<i>${check}</i><span>${txt}</span>`;
+  E[4].appendChild(c); return c;
+});
+const mag = $('#mag');
+
+const logo = $('#logo'), boton = $('#boton');
+const num = $('#e6 .num'), dia = $('#e6 .dia'), web = $('#e6 .web');
+
+/* ---------- línea de tiempo (segundos) ---------- */
+const DURACION = 17.5;
+
+window.seek = function (t) {
+  /* 1. Gancho: 0 – 2.9 */
+  if (visible(E[0], t, 0, 2.9)) {
+    revelar(e1l1, t, .15, .1);
+    revelar(e1l2, t, .75, .12);
+    // "lechuga?" crece apenas al final para dar énfasis
+    const k = outCubic(prog(t, 1.5, 2.1));
+    e1l2[2].style.transform += ` scale(${1 + k * .06})`; e1l2[2].style.transformOrigin = "left center";
+    salida(E[0], t, 2.52);
+  }
+
+  /* 2. Respuesta: 2.9 – 5.2 */
+  if (visible(E[1], t, 2.9, 5.2)) {
+    revelar(e2a, t, 2.95, .08);
+    const k = spring(prog(t, 3.3, 4.1));
+    const kb = outQuint(prog(t, 3.3, 3.9));
+    estilo(e2bw, { o: kb, blur: (1 - kb) * 30, s: lerp(1.35, 1, k) });
+    revelar(e2c, t, 3.95, .08);
+    salida(E[1], t, 4.85);
+  }
+
+  /* 3. Productos: 5.2 – 8.9 (la tarjeta se abre y se vuelve la foto) */
+  if (visible(E[2], t, 5.2, 8.9)) {
+    // la tarjeta nace como una píldora y se transforma en cuadrado
+    const m = spring(prog(t, 5.2, 5.95));
+    const mo = outQuint(prog(t, 5.2, 5.55));
+    let w = lerp(180, 560, m), h = lerp(64, 560, m), r = lerp(32, 64, m), top = 1080;
+    // al final se expande a pantalla completa
+    const x = inOutCubic(prog(t, 8.35, 8.9));
+    w = lerp(w, 1080, x); h = lerp(h, 1920, x); r = lerp(r, 0, x); top = lerp(top, 960, x);
+    Object.assign(tarjeta.style, { width: w + 'px', height: h + 'px', borderRadius: r + 'px', top: top + 'px', opacity: mo });
+    foto3.style.opacity = outCubic(prog(t, 8.35, 8.75));
+    foto3.style.transform = `scale(${lerp(1.25, 1.05, x)})`;
+
+    // contador 0 → 67
+    const kc = entrada(contador, t, 5.35, .6);
+    const n = Math.round(67 * outCubic(prog(t, 5.4, 6.9)));
+    contador.textContent = n;
+    revelar(e3sub, t, 5.9, .08);
+
+    // productos que se van cambiando
+    const inicio = 5.75, paso = .32;
+    const i = Math.floor((t - inicio) / paso);
+    imgs.forEach((im, j) => {
+      const a = inicio + j * paso;
+      const kin = outQuint(prog(t, a, a + .3));
+      const kout = outCubic(prog(t, a + paso, a + paso + .22));
+      const ultimo = j === imgs.length - 1;
+      const fuera = ultimo ? outCubic(prog(t, 8.3, 8.5)) : kout;
+      estilo(im, {
+        o: kin * (1 - fuera), blur: (1 - kin) * 14 + fuera * 10,
+        s: lerp(.8, 1, kin) * lerp(1, 1.08, fuera), y: fuera * -24, extra: 'translate(-50%, -50%)'
+      });
+      // la piña se queda un poco más: el ritmo frena antes del cambio
+    });
+    const ni = clamp(i, 0, imgs.length - 1);
+    if (t >= inicio) {
+      nombre.textContent = productos[ni][1];
+      const kn = outQuint(prog(t, inicio + ni * paso, inicio + ni * paso + .25));
+      estilo(nombre, { o: kn * (1 - outCubic(prog(t, 8.3, 8.45))), blur: (1 - kn) * 8, y: (1 - kn) * 14 });
+    } else nombre.style.opacity = 0;
+
+    // el texto de arriba se va mientras la tarjeta crece
+    const kup = outCubic(prog(t, 8.3, 8.6));
+    [contador, $('#e3 .sub')].forEach(el => { el.style.opacity = 1 - kup; el.style.filter = kup > .01 ? `blur(${kup * 14}px)` : el.style.filter; });
+    $('#e3 .sub').style.opacity = 1 - kup;
+  }
+
+  /* 4. Finca y familia: 8.9 – 12.4 */
+  if (visible(E[3], t, 8.9, 12.4)) {
+    f1.style.transform = `scale(${lerp(1.05, 1.16, prog(t, 8.9, 10.9))})`;
+    const kx = inOutCubic(prog(t, 10.45, 10.95));
+    f2.style.opacity = kx;
+    f2.style.transform = `scale(${lerp(1.12, 1.02, outCubic(prog(t, 10.45, 12.4)))})`;
+    f2.style.objectPosition = '50% 30%';
+    revelar(t1, t, 9.05, .1);
+    revelar(s1, t, 9.4, .08);
+    const o1 = 1 - outCubic(prog(t, 10.3, 10.6));
+    [$('#e4 .t1'), $('#e4 .s1')].forEach(el => { el.style.opacity = o1; el.style.filter = o1 < .99 ? `blur(${(1 - o1) * 14}px)` : 'none'; });
+    revelar(t2, t, 10.75, .1);
+    revelar(s2, t, 11.1, .08);
+    salida(E[3], t, 12.05, .35);
+  }
+
+  /* 5. Prueba: 12.4 – 14.8 */
+  if (visible(E[4], t, 12.4, 14.8)) {
+    revelar(titulo5, t, 12.45);
+    chips.forEach((c, i) => {
+      const a = 12.75 + i * .2;
+      const k = spring(prog(t, a, a + .8));
+      const ko = outQuint(prog(t, a, a + .4));
+      estilo(c, { o: ko, blur: (1 - ko) * 14, s: lerp(.86, 1, k), y: (1 - k) * 40, extra: 'translateX(-50%)' });
+    });
+    entrada(mag, t, 13.45, .7, 20, 12, 'translateX(-50%)');
+    salida(E[4], t, 14.45, .35);
+  }
+
+  /* 6. Acción: 14.8 – fin */
+  if (visible(E[5], t, 14.8, 99)) {
+    const kl = outQuint(prog(t, 14.85, 15.6));
+    estilo(logo, { o: kl, blur: (1 - kl) * 20, s: lerp(.9, 1, kl), extra: 'translateX(-50%)' });
+    const kb = spring(prog(t, 15.25, 16.1));
+    const kbo = outQuint(prog(t, 15.25, 15.6));
+    // pulso suave para invitar al toque
+    const pulso = 1 + .025 * Math.sin(Math.max(0, t - 16.3) * Math.PI * 1.6) * prog(t, 16.3, 16.6);
+    estilo(boton, { o: kbo, blur: (1 - kbo) * 14, s: lerp(.82, 1, kb) * pulso, y: (1 - kb) * 30, extra: 'translateX(-50%)' });
+    entrada(num, t, 15.55, .6, 20);
+    entrada(dia, t, 15.8, .6, 20);
+    entrada(web, t, 15.95, .6, 20);
+  }
+};
+
+window.DURACION = DURACION;
+seek(0);
+</script>
+</body>
+</html>
