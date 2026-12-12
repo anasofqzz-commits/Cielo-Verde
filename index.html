@@ -127,6 +127,13 @@
     .foto strong { font-size: 19px; }
     .foto small { font-size: 15px; font-family: monospace; opacity: .8; }
     .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .foto.con-foto { border: 0; background: #fff; }
+    .foto.con-foto > :not(img) { visibility: hidden; }
+    .foto[data-foto="fundadores.jpg"] img { object-position: 50% 30%; }
+    .sello .foto img { object-fit: contain; padding: 10px; }
+    .portada .contenedor:not(:has(.foto)) { grid-template-columns: 1fr; max-width: 900px; }
+    .donde:not(:has(.foto)) { grid-template-columns: 1fr; max-width: 820px; margin: 0 auto; }
+    .respaldo { display: block; width: 100%; max-width: 260px; height: auto; margin: 16px auto 0; }
 
     /* ---------- Portada ---------- */
     .portada { background: #fff; padding: 56px 0 64px; }
@@ -467,7 +474,7 @@
           <!-- FOTO: Sujeilly y Sebastian (reemplazar con img/fundadores.jpg) -->
           <div class="foto" data-foto="fundadores.jpg">
             <svg aria-hidden="true"><use href="#i-foto"/></svg>
-            <strong>Foto: Sujeilly y Sebastian en la finca o en la feria</strong>
+            <strong>Foto: el equipo de Cielo Verde en su puesto de la feria</strong>
             <small>img/fundadores.jpg</small>
           </div>
         </div>
@@ -476,17 +483,17 @@
           <!-- FOTOS de la finca (reemplazar con img/finca-1.jpg, finca-2.jpg, finca-3.jpg) -->
           <div class="foto" data-foto="finca-1.jpg">
             <svg aria-hidden="true"><use href="#i-foto"/></svg>
-            <strong>Foto: cultivos en la finca</strong>
+            <strong>Foto: cultivos de lechuga en la finca</strong>
             <small>img/finca-1.jpg</small>
           </div>
           <div class="foto" data-foto="finca-2.jpg">
             <svg aria-hidden="true"><use href="#i-foto"/></svg>
-            <strong>Foto: cosecha o manos con verduras</strong>
+            <strong>Foto: canasta con verduras y hierbas recién cosechadas</strong>
             <small>img/finca-2.jpg</small>
           </div>
           <div class="foto" data-foto="finca-3.jpg">
             <svg aria-hidden="true"><use href="#i-foto"/></svg>
-            <strong>Foto: productos de cerca (hongos, lechugas, hierbas)</strong>
+            <strong>Foto: pedido con zanahorias, cebollas, frijoles y hojas verdes</strong>
             <small>img/finca-3.jpg</small>
           </div>
         </div>
@@ -522,7 +529,7 @@
             <!-- SELLO: Bandera Azul Ecológica (reemplazar con img/sello-bandera-azul.jpg) -->
             <div class="foto" data-foto="sello-bandera-azul.jpg">
               <svg aria-hidden="true"><use href="#i-foto"/></svg>
-              <strong>Sello Bandera Azul</strong>
+              <strong>Sello Bandera Azul Ecológica</strong>
               <small>img/sello-bandera-azul.jpg</small>
             </div>
             <h3>Bandera Azul Ecológica</h3>
@@ -537,6 +544,7 @@
             </div>
             <h3>Tico-BPA</h3>
             <p><span lang="es">Buenas Prácticas Agrícolas, Servicio Fitosanitario del Estado (SFE) y Ministerio de Agricultura y Ganadería (MAG).</span><span lang="en">Good Agricultural Practices, State Phytosanitary Service (SFE) and Ministry of Agriculture and Livestock (MAG).</span></p>
+            <img class="respaldo" src="img/logo-mag.jpg" alt="Ministerio de Agricultura y Ganadería, Gobierno de Costa Rica" width="700" height="127" loading="lazy">
           </div>
         </div>
       </div>
@@ -920,14 +928,18 @@
     });
 
     // Fotos reales: cuando una foto esté en img/, agregue su nombre aquí y aparecerá en su espacio.
-    const FOTOS_LISTAS = [];  // ej.: ["puesto-feria.jpg", "fundadores.jpg"]
+    // Los espacios sin foto se quitan para que la página no se vea vacía.
+    const FOTOS_LISTAS = ["fundadores.jpg", "finca-1.jpg", "finca-2.jpg", "finca-3.jpg",
+                          "sello-bandera-azul.jpg", "sello-tico-bpa.jpg"];
     document.querySelectorAll(".foto[data-foto]").forEach(div => {
-      if (!FOTOS_LISTAS.includes(div.dataset.foto)) return;
+      if (!FOTOS_LISTAS.includes(div.dataset.foto)) { div.remove(); return; }
       const img = new Image();
       img.alt = div.querySelector("strong").textContent.replace(/^Foto:\s*/, "");
       img.loading = "lazy";
-      img.onload = () => div.appendChild(img);
+      img.onload = () => div.classList.add("con-foto");
+      img.onerror = () => img.remove();
       img.src = "img/" + div.dataset.foto;
+      div.appendChild(img);
     });
   </script>
   <script src="js/comun.js"></script>
